@@ -1,4 +1,59 @@
 <%- include("partials/header") %>
-<h1>Home</h1>
-<p>Available to all visitors.</p>
+
+<!-- Bemutatkozó rész -->
+<section>
+  <h2 class="major">Notebook Adatbázis &amp; Elemző Rendszer</h2>
+  <p>
+    Üdvözöllek a Notebook Webalkalmazásban! Az oldal célja egy átfogó, MongoDB alapú notebook-katalógus bemutatása,
+    amelyben böngészhetsz a különböző gyártók gépei, processzorai és operációs rendszerei között, vizuális statisztikákat
+    nézhetsz meg, valamint üzenetet is küldhetsz az üzemeltetőnek.
+  </p>
+  <ul class="actions">
+    <li><a href="/adatbazis" class="button primary">Adatbázis megnyitása</a></li>
+    <li><a href="/diagram" class="button">Diagram megtekintése</a></li>
+  </ul>
+</section>
+
+<!-- Kattintható kártyák az oldalakhoz -->
+<section class="features">
+  <article>
+    <h3 class="major">Notebook adatbázis</h3>
+    <p>
+      Böngéssz a teljes katalógusban! Lenyíló listából választhatod ki a gépek összekapcsolt nézetét,
+      vagy külön a processzorok és operációs rendszerek listáját.
+    </p>
+    <a href="/adatbazis" class="special">Tovább az adatbázishoz</a>
+  </article>
+
+  <article>
+    <h3 class="major">Statisztikák &amp; Diagram</h3>
+    <p>
+      Nézd meg interaktív Chart.js diagramon az adatbázisban szereplő notebookok megoszlását
+      gyártók szerint.
+    </p>
+    <a href="/diagram" class="special">Diagram megnyitása</a>
+  </article>
+
+  <article>
+    <h3 class="major">Kapcsolatfelvétel</h3>
+    <p>
+      Kérdésed vagy észrevételed van? Küldj üzenetet közvetlenül a szerver oldali validációval
+      ellátott kapcsolatfelvételi űrlapon keresztül.
+    </p>
+    <a href="/kapcsolat" class="special">Üzenet küldése</a>
+  </article>
+
+  <article>
+    <h3 class="major">Fiókom</h3>
+    <p>
+      Amennyiben bejelentkezett, itt láthatja a fiókjához tartozó információkat. Ha még nem jelentkezett be, vagy regisztrálni szeretne, az alábbi gombok segítségével teheti meg.
+    </p>
+    <ul class="actions">
+      <li><a href="/user" class="button primary small">Profilom</a></li>
+      <li><a href="/login" class="button primary small">Bejelentkezés</a></li>
+      <li><a href="/register" class="button small">Regisztráció</a></li>
+    </ul>
+  </article>
+</section>
+
 <%- include("partials/footer") %>
