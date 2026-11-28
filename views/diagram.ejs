@@ -1,0 +1,23 @@
+<%- include("partials/header") %>
+
+<!-- Oldal címe -->
+<h2 class="major">Oldal címe</h2>
+<p>Rövid bevezető szöveg az oldalhoz.</p>
+
+<!-- Flash üzenet (ha van pl. sikeres mentés vagy hiba) -->
+<% if (typeof message !== "undefined" && message) { %>
+  <div class="box">
+    <p><strong><%= message %></strong></p>
+  </div>
+<% } %>
+
+<!-- Fő tartalom (Solid State reszponzív rácsrendszer) -->
+<section>
+  <div class="row gtr-uniform">
+    <div class="col-12">
+      <!-- Ide jön az adott oldal tartalma: űrlap, táblázat, diagram vagy szöveg -->
+    </div>
+  </div>
+</section>
+
+<%- include("partials/footer") %>
