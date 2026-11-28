@@ -1,0 +1,80 @@
+<%- include("partials/header") %>
+
+<h2 class="major">Új notebook hozzáadása</h2>
+
+<style>
+  input[type="number"] {
+    color: #000000;
+  }
+</style>
+
+<form method="POST" action="/crud/insert">
+  <div class="row gtr-uniform">
+    <div class="col-6 col-12-small">
+      <label for="gyarto">Gyártó</label>
+      <input type="text" name="gyarto" id="gyarto" required placeholder="pl. ASUS" />
+    </div>
+
+    <div class="col-6 col-12-small">
+      <label for="tipus">Típus</label>
+      <input type="text" name="tipus" id="tipus" required placeholder="pl. K50IJ-SX036L" />
+    </div>
+
+    <div class="col-4 col-12-small">
+      <label for="kijelzo">Kijelző (col)</label>
+      <input type="number" step="0.1" name="kijelzo" id="kijelzo" required placeholder="pl. 15.6" />
+    </div>
+
+    <div class="col-4 col-12-small">
+      <label for="memoria">Memória (MB)</label>
+      <input type="number" name="memoria" id="memoria" required placeholder="pl. 4096" />
+    </div>
+
+    <div class="col-4 col-12-small">
+      <label for="merevlemez">Merevlemez (GB)</label>
+      <input type="number" name="merevlemez" id="merevlemez" required placeholder="pl. 500" />
+    </div>
+
+    <div class="col-12">
+      <label for="videovezerlo">Videovezérlő</label>
+      <input type="text" name="videovezerlo" id="videovezerlo" required placeholder="pl. Intel Graphics 4500MHD" />
+    </div>
+
+    <div class="col-6 col-12-small">
+      <label for="processzorid">Processzor</label>
+      <select name="processzorid" id="processzorid" required>
+        <% processzorok.forEach(p => { %>
+          <option value="<%= p.id %>"><%= p.gyarto %> <%= p.tipus %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="col-6 col-12-small">
+      <label for="oprendszerid">Operációs rendszer</label>
+      <select name="oprendszerid" id="oprendszerid" required>
+        <% oprendszerek.forEach(o => { %>
+          <option value="<%= o.id %>"><%= o.nev %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="col-6 col-12-small">
+      <label for="ar">Ár (Ft)</label>
+      <input type="number" name="ar" id="ar" required placeholder="pl. 149900" />
+    </div>
+
+    <div class="col-6 col-12-small">
+      <label for="db">Készlet (db)</label>
+      <input type="number" name="db" id="db" required value="1" />
+    </div>
+
+    <div class="col-12">
+      <ul class="actions">
+        <li><input type="submit" value="Mentés" class="primary" /></li>
+        <li><a href="/crud" class="button">Mégse</a></li>
+      </ul>
+    </div>
+  </div>
+</form>
+
+<%- include("partials/footer") %>

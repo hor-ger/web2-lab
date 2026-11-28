@@ -1,23 +1,56 @@
 <%- include("partials/header") %>
 
-<!-- Oldal címe -->
-<h2 class="major">Oldal címe</h2>
-<p>Rövid bevezető szöveg az oldalhoz.</p>
+<h2 class="major">Notebook CRUD (Admin)</h2>
 
-<!-- Flash üzenet (ha van pl. sikeres mentés vagy hiba) -->
 <% if (typeof message !== "undefined" && message) { %>
-  <div class="box">
-    <p><strong><%= message %></strong></p>
+  <div class="box" style="border-color: #4caf50;">
+    <p style="margin: 0; color: #81c784;"><strong><%= message %></strong></p>
   </div>
 <% } %>
 
-<!-- Fő tartalom (Solid State reszponzív rácsrendszer) -->
-<section>
-  <div class="row gtr-uniform">
-    <div class="col-12">
-      <!-- Ide jön az adott oldal tartalma: űrlap, táblázat, diagram vagy szöveg -->
-    </div>
-  </div>
-</section>
+<ul class="actions">
+  <li><a href="/crud/new" class="button primary">+ Új gép hozzáadása</a></li>
+</ul>
+
+<p>Összesen <strong><%= gepek.length %></strong> gép szerepel a rendszerben.</p>
+
+<div class="table-wrapper">
+  <table class="alt">
+    <thead>
+      <tr>
+        <th>Gyártó</th>
+        <th>Típus</th>
+        <th>Kijelző</th>
+        <th>RAM (MB)</th>
+        <th>HDD (GB)</th>
+        <th>Ár (Ft)</th>
+        <th>Készlet (db)</th>
+        <th>Műveletek</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% gepek.forEach(gep => { %>
+        <tr>
+          <td><%= gep.gyarto %></td>
+          <td><%= gep.tipus %></td>
+          <td><%= gep.kijelzo %>"</td>
+          <td><%= gep.memoria %></td>
+          <td><%= gep.merevlemez %></td>
+          <td><%= gep.ar ? gep.ar.toLocaleString("hu-HU") : 0 %> Ft</td>
+          <td><%= gep.db %></td>
+          <td style="white-space: nowrap;">
+            <a href="/crud/edit/<%= gep._id %>" class="button small">Szerkesztés</a>
+            <a
+              href="/crud/delete/<%= gep._id %>"
+              class="button small"
+              style="box-shadow: inset 0 0 0 2px #ff6b6b; color: #ff6b6b !important;"
+              onclick="return confirm('Biztosan törlöd ezt a gépet: <%= gep.gyarto %> <%= gep.tipus %>?')"
+            >Törlés</a>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
 
 <%- include("partials/footer") %>

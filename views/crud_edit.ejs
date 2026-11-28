@@ -1,0 +1,84 @@
+<%- include("partials/header") %>
+
+<h2 class="major">Notebook szerkesztése</h2>
+<style>
+  input[type="number"] {
+    color: #000000;
+  }
+</style>
+<form method="POST" action="/crud/update">
+  <input type="hidden" name="id" value="<%= gep._id %>" />
+
+  <div class="row gtr-uniform">
+    <div class="col-6 col-12-small">
+      <label for="gyarto">Gyártó</label>
+      <input type="text" name="gyarto" id="gyarto" value="<%= gep.gyarto %>" required />
+    </div>
+
+    <div class="col-6 col-12-small">
+      <label for="tipus">Típus</label>
+      <input type="text" name="tipus" id="tipus" value="<%= gep.tipus %>" required />
+    </div>
+
+    <div class="col-4 col-12-small">
+      <label for="kijelzo">Kijelző (col)</label>
+      <input type="number" step="0.1" name="kijelzo" id="kijelzo" value="<%= gep.kijelzo %>" required />
+    </div>
+
+    <div class="col-4 col-12-small">
+      <label for="memoria">Memória (MB)</label>
+      <input type="number" name="memoria" id="memoria" value="<%= gep.memoria %>" required />
+    </div>
+
+    <div class="col-4 col-12-small">
+      <label for="merevlemez">Merevlemez (GB)</label>
+      <input type="number" name="merevlemez" id="merevlemez" value="<%= gep.merevlemez %>" required />
+    </div>
+
+    <div class="col-12">
+      <label for="videovezerlo">Videovezérlő</label>
+      <input type="text" name="videovezerlo" id="videovezerlo" value="<%= gep.videovezerlo %>" required />
+    </div>
+
+    <div class="col-6 col-12-small">
+      <label for="processzorid">Processzor</label>
+      <select name="processzorid" id="processzorid" required>
+        <% processzorok.forEach(p => { %>
+          <option value="<%= p.id %>" <%= gep.processzorid === p.id ? "selected" : "" %>>
+            <%= p.gyarto %> <%= p.tipus %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="col-6 col-12-small">
+      <label for="oprendszerid">Operációs rendszer</label>
+      <select name="oprendszerid" id="oprendszerid" required>
+        <% oprendszerek.forEach(o => { %>
+          <option value="<%= o.id %>" <%= gep.oprendszerid === o.id ? "selected" : "" %>>
+            <%= o.nev %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="col-6 col-12-small">
+      <label for="ar">Ár (Ft)</label>
+      <input type="number" name="ar" id="ar" value="<%= gep.ar %>" required />
+    </div>
+
+    <div class="col-6 col-12-small">
+      <label for="db">Készlet (db)</label>
+      <input type="number" name="db" id="db" value="<%= gep.db %>" required />
+    </div>
+
+    <div class="col-12">
+      <ul class="actions">
+        <li><input type="submit" value="Módosítások mentése" class="primary" /></li>
+        <li><a href="/crud" class="button">Mégse</a></li>
+      </ul>
+    </div>
+  </div>
+</form>
+
+<%- include("partials/footer") %>
