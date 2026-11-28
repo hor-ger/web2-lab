@@ -1,23 +1,60 @@
 <%- include("partials/header") %>
 
-<!-- Oldal címe -->
-<h2 class="major">Oldal címe</h2>
-<p>Rövid bevezető szöveg az oldalhoz.</p>
+<h2 class="major">Notebook statisztika (Chart.js)</h2>
+<p>Az adatbázisban szereplő notebookok darabszámának megoszlása gyártók szerint.</p>
 
-<!-- Flash üzenet (ha van pl. sikeres mentés vagy hiba) -->
-<% if (typeof message !== "undefined" && message) { %>
-  <div class="box">
-    <p><strong><%= message %></strong></p>
-  </div>
-<% } %>
+<div class="box" style="background: rgba(255, 255, 255, 0.05); padding: 2rem;">
+  <canvas id="gyartoChart"
+  data-labels='<%- labels %>'
+  data-values='<%- values %>'
+  style="max-height: 450px;">
+</canvas>
+</div>
 
-<!-- Fő tartalom (Solid State reszponzív rácsrendszer) -->
-<section>
-  <div class="row gtr-uniform">
-    <div class="col-12">
-      <!-- Ide jön az adott oldal tartalma: űrlap, táblázat, diagram vagy szöveg -->
-    </div>
-  </div>
-</section>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const canvas = document.getElementById("gyartoChart");
+const labels = JSON.parse(canvas.dataset.labels);
+const values = JSON.parse(canvas.dataset.values);
+
+
+  const ctx = document.getElementById("gyartoChart").getContext("2d");
+  new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: labels,
+      datasets: [{
+        label: "Notebook modellek száma (db)",
+        data: values,
+        backgroundColor: "rgba(76, 92, 150, 0.8)",
+        borderColor: "rgba(255, 255, 255, 0.8)",
+        borderWidth: 1,
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          labels: { color: "#ffffff" }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { color: "#ffffff" },
+          grid: { color: "rgba(255, 255, 255, 0.1)" }
+        },
+        y: {
+          beginAtZero: true,
+          ticks: {
+            color: "#ffffff",
+            stepSize: 5
+          },
+          grid: { color: "rgba(255, 255, 255, 0.1)" }
+        }
+      }
+    }
+  });
+</script>
 
 <%- include("partials/footer") %>
