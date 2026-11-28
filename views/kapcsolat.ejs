@@ -1,23 +1,70 @@
 <%- include("partials/header") %>
 
-<!-- Oldal címe -->
-<h2 class="major">Oldal címe</h2>
-<p>Rövid bevezető szöveg az oldalhoz.</p>
+<h2 class="major">Kapcsolatfelvétel</h2>
+<p>Kérdésed vagy észrevételed van? Írj nekünk az alábbi űrlap segítségével!</p>
 
-<!-- Flash üzenet (ha van pl. sikeres mentés vagy hiba) -->
 <% if (typeof message !== "undefined" && message) { %>
-  <div class="box">
-    <p><strong><%= message %></strong></p>
+  <div class="box" style="border-color: #4caf50;">
+    <p style="margin: 0; color: #81c784;"><strong><%= message %></strong></p>
   </div>
 <% } %>
 
-<!-- Fő tartalom (Solid State reszponzív rácsrendszer) -->
-<section>
+<form method="POST" action="/kapcsolat" novalidate>
   <div class="row gtr-uniform">
+    <div class="col-6 col-12-small">
+      <label for="nev">Név</label>
+      <input
+        type="text"
+        name="nev"
+        id="nev"
+        value="<%= formData.nev || '' %>"
+        placeholder="Legalább 3 karakter"
+      />
+      <% if (errors && errors.nev) { %>
+        <p style="color: #ff6b6b; margin-top: 0.4rem; margin-bottom: 0; font-size: 0.9em;">
+          <%= errors.nev.message %>
+        </p>
+      <% } %>
+    </div>
+
+    <div class="col-6 col-12-small">
+      <label for="email">E-mail cím</label>
+      <input
+        type="email"
+        name="email"
+        id="email"
+        value="<%= formData.email || '' %>"
+        placeholder="pelda@email.hu"
+      />
+      <% if (errors && errors.email) { %>
+        <p style="color: #ff6b6b; margin-top: 0.4rem; margin-bottom: 0; font-size: 0.9em;">
+          <%= errors.email.message %>
+        </p>
+      <% } %>
+    </div>
+
     <div class="col-12">
-      <!-- Ide jön az adott oldal tartalma: űrlap, táblázat, diagram vagy szöveg -->
+      <label for="uzenet">Üzenet</label>
+      <textarea
+        name="uzenet"
+        id="uzenet"
+        rows="5"
+        placeholder="Írd ide az üzeneted (legalább 5 karakter)..."
+      ><%= formData.uzenet || '' %></textarea>
+      <% if (errors && errors.uzenet) { %>
+        <p style="color: #ff6b6b; margin-top: 0.4rem; margin-bottom: 0; font-size: 0.9em;">
+          <%= errors.uzenet.message %>
+        </p>
+      <% } %>
+    </div>
+
+    <div class="col-12">
+      <ul class="actions">
+        <li><input type="submit" value="Üzenet küldése" class="primary" /></li>
+        <li><input type="reset" value="Törlés" /></li>
+      </ul>
     </div>
   </div>
-</section>
+</form>
 
 <%- include("partials/footer") %>
