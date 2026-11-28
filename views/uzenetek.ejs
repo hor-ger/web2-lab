@@ -1,23 +1,37 @@
 <%- include("partials/header") %>
 
-<!-- Oldal címe -->
-<h2 class="major">Oldal címe</h2>
-<p>Rövid bevezető szöveg az oldalhoz.</p>
+<h2 class="major">Beérkezett üzenetek</h2>
+<p>Összesen <strong><%= uzenetek.length %></strong> üzenet érkezett (legfrissebb elöl).</p>
 
-<!-- Flash üzenet (ha van pl. sikeres mentés vagy hiba) -->
-<% if (typeof message !== "undefined" && message) { %>
+<% if (uzenetek.length === 0) { %>
   <div class="box">
-    <p><strong><%= message %></strong></p>
+    <p style="margin: 0;">Még nem érkezett egyetlen üzenet sem.</p>
+  </div>
+<% } else { %>
+  <div class="table-wrapper">
+    <table class="alt">
+      <thead>
+        <tr>
+          <th>Küldés ideje</th>
+          <th>Név</th>
+          <th>E-mail cím</th>
+          <th>Üzenet</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% uzenetek.forEach(u => { %>
+          <tr>
+            <td style="white-space: nowrap;">
+              <%= u.letrehozva ? new Date(u.letrehozva).toLocaleString("hu-HU") : "-" %>
+            </td>
+            <td><%= u.nev %></td>
+            <td><%= u.email %></td>
+            <td><%= u.uzenet %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
   </div>
 <% } %>
-
-<!-- Fő tartalom (Solid State reszponzív rácsrendszer) -->
-<section>
-  <div class="row gtr-uniform">
-    <div class="col-12">
-      <!-- Ide jön az adott oldal tartalma: űrlap, táblázat, diagram vagy szöveg -->
-    </div>
-  </div>
-</section>
 
 <%- include("partials/footer") %>
