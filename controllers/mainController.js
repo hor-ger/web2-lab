@@ -229,3 +229,15 @@ exports.loginPost = async (req, res) => {
 exports.logout = (req, res) => {
     req.session.destroy(() => { res.redirect("/"); });
 };
+
+exports.userDelete = async (req, res) => {
+    try {
+        await User.findByIdAndDelete(req.session.user.id);
+        req.session.destroy(() => {
+            res.redirect("/");
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Hiba a felhasználó törlése során.");
+    }
+};

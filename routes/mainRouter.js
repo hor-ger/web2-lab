@@ -28,6 +28,7 @@ router.get("/logout", controller.logout);
 // Csak bejelentkezett felhasználók
 router.get("/user", isLoggedIn, controller.userIndex);
 router.get("/uzenetek", isLoggedIn, controller.uzenetekIndex);
+router.post("/user/delete", isLoggedIn, controller.userDelete);
 
 // Csak Admin
 router.get("/admin", isAdmin, controller.adminIndex);

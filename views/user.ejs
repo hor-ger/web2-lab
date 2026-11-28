@@ -1,4 +1,36 @@
 <%- include("partials/header") %>
-<h1>User page</h1>
-<p>Only for logged in users..</p>
+
+<h2 class="major">Felhasználói profil</h2>
+
+<div class="box">
+  <h3>Bejelentkezési adatok</h3>
+  <ul>
+    <li><strong>Felhasználónév:</strong> <%= user.username %></li>
+    <li><strong>Jogosultság:</strong> <%= user.role === "admin" ? "Adminisztrátor" : "Felhasználó" %> (<%= user.role %>)</li>
+    <li><strong>Azonosító (ID):</strong> <%= user.id %></li>
+  </ul>
+</div>
+
+<section>
+  <h3 class="major">Fiók törlése</h3>
+  <p>Ha törlöd a fiókodat, az adataid véglegesen eltávolításra kerülnek az adatbázisból, és a rendszer automatikusan kijelentkeztet.</p>
+
+  <form
+    method="POST"
+    action="/user/delete"
+    onsubmit="return confirm('Biztosan véglegesen törlöd a saját fiókodat? Ez a művelet nem vonható vissza!')"
+  >
+    <ul class="actions">
+      <li>
+        <input
+          type="submit"
+          value="Saját fiók törlése"
+          style="box-shadow: inset 0 0 0 2px #ff6b6b; color: #ff6b6b !important;"
+        />
+      </li>
+      <li><a href="/" class="button">Vissza a főoldalra</a></li>
+    </ul>
+  </form>
+</section>
+
 <%- include("partials/footer") %>
