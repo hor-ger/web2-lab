@@ -1,0 +1,41 @@
+<%- include("partials/header") %>
+
+<h2 class="major">Notebook adatbázis</h2>
+<p>Összesen <strong><%= adatok.length %></strong> gép található az adatbázisban.</p>
+
+<div class="table-wrapper">
+  <table class="alt">
+    <thead>
+      <tr>
+        <th>Gyártó</th>
+        <th>Típus</th>
+        <th>Kijelző</th>
+        <th>RAM (MB)</th>
+        <th>HDD (GB)</th>
+        <th>Videovezérlő</th>
+        <th>Processzor</th>
+        <th>Operációs rendszer</th>
+        <th>Ár (Ft)</th>
+        <th>Készlet (db)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% adatok.forEach(gep => { %>
+        <tr>
+          <td><%= gep.gyarto %></td>
+          <td><%= gep.tipus %></td>
+          <td><%= gep.kijelzo %>"</td>
+          <td><%= gep.memoria %></td>
+          <td><%= gep.merevlemez %></td>
+          <td><%= gep.videovezerlo %></td>
+          <td><%= gep.processzorNev %></td>
+          <td><%= gep.oprendszerNev %></td>
+          <td><%= gep.ar.toLocaleString("hu-HU") %> Ft</td>
+          <td><%= gep.db %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include("partials/footer") %>
