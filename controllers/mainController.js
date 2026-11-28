@@ -10,22 +10,31 @@ exports.adminIndex = (req, res) => { res.render("admin"); };
 
 exports.adatbazisIndex = async (req, res) => {
     try {
-        const [gepek, processzorok, oprendszerek] = await Promise.all([
-            Gep.find().lean(),
-            Processzor.find().lean(),
-            Oprendszer.find().lean()
-        ]);
+        const tabla = req.query.tabla || "gep";
+        let adatok = [];
 
-        const procMap = new Map(processzorok.map(p => [p.id, `${p.gyarto} ${p.tipus}`]));
-        const osMap = new Map(oprendszerek.map(o => [o.id, o.nev]));
+        if (tabla === "processzor") {
+            adatok = await Processzor.find().sort({ id: 1 }).lean();
+        } else if (tabla === "oprendszer") {
+            adatok = await Oprendszer.find().sort({ id: 1 }).lean();
+        } else {
+            const [gepek, processzorok, oprendszerek] = await Promise.all([
+                Gep.find().lean(),
+                Processzor.find().lean(),
+                Oprendszer.find().lean()
+            ]);
 
-        const adatok = gepek.map(g => ({
-            ...g,
-            processzorNev: procMap.get(g.processzorid) || "Ismeretlen",
-            oprendszerNev: osMap.get(g.oprendszerid) || "Ismeretlen"
-        }));
+            const procMap = new Map(processzorok.map(p => [p.id, `${p.gyarto} ${p.tipus}`]));
+            const osMap = new Map(oprendszerek.map(o => [o.id, o.nev]));
 
-        res.render("adatbazis", { adatok });
+            adatok = gepek.map(g => ({
+                ...g,
+                processzorNev: procMap.get(g.processzorid) || "Ismeretlen",
+                oprendszerNev: osMap.get(g.oprendszerid) || "Ismeretlen"
+            }));
+        }
+
+        res.render("adatbazis", { adatok, tabla });
     } catch (err) {
         console.error(err);
         res.status(500).send("Hiba az adatbázis lekérdezése során.");

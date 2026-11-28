@@ -1,41 +1,97 @@
 <%- include("partials/header") %>
 
 <h2 class="major">Notebook adatbázis</h2>
-<p>Összesen <strong><%= adatok.length %></strong> gép található az adatbázisban.</p>
+
+<form method="GET" action="/adatbazis">
+  <div class="row gtr-uniform">
+    <div class="col-6 col-12-small">
+      <select name="tabla" id="tabla" onchange="this.form.submit()">
+        <option value="gep" <%= tabla === "gep" ? "selected" : "" %>>Gépek (teljes nézet)</option>
+        <option value="processzor" <%= tabla === "processzor" ? "selected" : "" %>>Processzorok</option>
+        <option value="oprendszer" <%= tabla === "oprendszer" ? "selected" : "" %>>Operációs rendszerek</option>
+      </select>
+    </div>
+    <div class="col-6 col-12-small">
+      <button type="submit" class="button primary">Megjelenítés</button>
+    </div>
+  </div>
+</form>
+
+<p>Összesen <strong><%= adatok.length %></strong> rekord található ebben a táblában.</p>
 
 <div class="table-wrapper">
-  <table class="alt">
-    <thead>
-      <tr>
-        <th>Gyártó</th>
-        <th>Típus</th>
-        <th>Kijelző</th>
-        <th>RAM (MB)</th>
-        <th>HDD (GB)</th>
-        <th>Videovezérlő</th>
-        <th>Processzor</th>
-        <th>Operációs rendszer</th>
-        <th>Ár (Ft)</th>
-        <th>Készlet (db)</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% adatok.forEach(gep => { %>
+  <% if (tabla === "processzor") { %>
+    <table class="alt">
+      <thead>
         <tr>
-          <td><%= gep.gyarto %></td>
-          <td><%= gep.tipus %></td>
-          <td><%= gep.kijelzo %>"</td>
-          <td><%= gep.memoria %></td>
-          <td><%= gep.merevlemez %></td>
-          <td><%= gep.videovezerlo %></td>
-          <td><%= gep.processzorNev %></td>
-          <td><%= gep.oprendszerNev %></td>
-          <td><%= gep.ar.toLocaleString("hu-HU") %> Ft</td>
-          <td><%= gep.db %></td>
+          <th>ID</th>
+          <th>Gyártó</th>
+          <th>Típus</th>
         </tr>
-      <% }) %>
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        <% adatok.forEach(p => { %>
+          <tr>
+            <td><%= p.id %></td>
+            <td><%= p.gyarto %></td>
+            <td><%= p.tipus %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+  <% } else if (tabla === "oprendszer") { %>
+    <table class="alt">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Operációs rendszer neve</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% adatok.forEach(o => { %>
+          <tr>
+            <td><%= o.id %></td>
+            <td><%= o.nev %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+  <% } else { %>
+    <table class="alt">
+      <thead>
+        <tr>
+          <th>Gyártó</th>
+          <th>Típus</th>
+          <th>Kijelző</th>
+          <th>RAM (MB)</th>
+          <th>HDD (GB)</th>
+          <th>Videovezérlő</th>
+          <th>Processzor</th>
+          <th>Operációs rendszer</th>
+          <th>Ár (Ft)</th>
+          <th>Készlet (db)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% adatok.forEach(gep => { %>
+          <tr>
+            <td><%= gep.gyarto %></td>
+            <td><%= gep.tipus %></td>
+            <td><%= gep.kijelzo %>"</td>
+            <td><%= gep.memoria %></td>
+            <td><%= gep.merevlemez %></td>
+            <td><%= gep.videovezerlo %></td>
+            <td><%= gep.processzorNev %></td>
+            <td><%= gep.oprendszerNev %></td>
+            <td><%= gep.ar.toLocaleString("hu-HU") %> Ft</td>
+            <td><%= gep.db %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
 </div>
 
 <%- include("partials/footer") %>
