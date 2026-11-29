@@ -4,6 +4,7 @@
   "description": "<h1>Web programozás 2 labor beadandó </h1>\r Csapat tagja:<br>\r -Horváth Gergő<br>",
   "main": "app.js",
   "scripts": {
+    "start": "node app.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {

@@ -219,11 +219,7 @@ exports.loginPost = async (req, res) => {
         return res.redirect("/login");
     }
     req.session.user = { id: user._id, username: user.username, role: user.role };
-    if (user.role === "admin") {
-        res.redirect("/admin");
-    } else {
-        res.redirect("/user");
-    }
+    res.redirect("/user");
 };
 
 exports.logout = (req, res) => {
